@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر إلكتروني - E-Commerce Store</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">متجري</div>
+            <ul class="nav-links">
+                <li><a href="#home">الرئيسية</a></li>
+                <li><a href="#products">المنتجات</a></li>
+                <li><a href="#" id="addProductLink">إضافة منتج (للإدارة)</a></li>
+                <li><a href="#cart">السلة</a></li>
+                <li><a href="#contact">اتصل بنا</a></li>
+            </ul>
+            <div class="search-bar">
+                <input type="text" placeholder="ابحث عن منتج...">
+                <button>بحث</button>
+            </div>
+            <div class="cart-icon" id="cartIcon">
+                <span>🛒</span>
+                <span id="cartCount">0</span>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="products" class="products-section">
+            <h1>المنتجات المتاحة</h1>
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be populated by JS -->
+            </div>
+            <div id="noProductsMessage" class="no-products" style="display: none;">
+                <p>لا توجد منتجات متاحة حاليًا. يرجى التحقق لاحقًا أو الاتصال بنا.</p>
+            </div>
+        </section>
+
+        <section id="add-product" class="add-product-section" style="display: none;">
+            <h2>إضافة منتج جديد (للإدارة فقط)</h2>
+            <form id="addProductForm">
+                <input type="text" id="productName" placeholder="اسم المنتج" required>
+                <input type="number" id="productPrice" placeholder="السعر (بالدولار)" min="0" step="0.01" required>
+                <input type="url" id="productImage" placeholder="رابط الصورة (URL)" required>
+                <button type="submit">إضافة المنتج</button>
+            </form>
+            <p class="hint">نصيحة: استخدم روابط صور من الإنترنت مثل ImgBB أو Unsplash للصور.</p>
+            <button id="hideAddSection" style="margin-top: 1rem; background: #dc3545; color: white; border: none; padding: 0.5rem 1rem; border-radius: 4px; cursor: pointer;">إخفاء القسم</button>
+        </section>
+
+        <section id="cart" class="cart-section">
+            <h2>سلة التسوق</h2>
+            <div id="cartItems"></div>
+            <div class="cart-total">
+                <strong>الإجمالي: $<span id="total">0</span></strong>
+                <button id="checkoutBtn">إتمام الشراء</button>
+            </div>
+        </section>
+
+        <section id="contact" class="contact-section">
+            <h2>اتصل بنا</h2>
+            <p>إذا كان لديك أي استفسار، أرسل لنا رسالة عبر النموذج أدناه. سنرد عليك قريبًا على بريدك الإلكتروني.</p>
+            <form id="contactForm">
+                <input type="text" id="contactName" placeholder="اسمك" required>
+                <input type="email" id="contactEmail" placeholder="بريدك الإلكتروني" required>
+                <textarea id="contactMessage" placeholder="رسالتك..." rows="5" required></textarea>
+                <button type="submit">إرسال الرسالة</button>
+            </form>
+            <p class="email-info">أو أرسل بريدًا مباشرًا إلى: <a href="mailto:aoufir01@gmail.com">aoufir01@gmail.com</a></p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2023 متجري. جميع الحقوق محفوظة. | بريد الاتصال: aoufir01@gmail.com</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
